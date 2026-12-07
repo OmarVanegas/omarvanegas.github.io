@@ -68,13 +68,20 @@ h1, h2, h3 {
   margin: 0;
 }
 h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 10px; }
-h3 { font-size: 19px; line-height: 1.35; }
-p { margin: 0 0 14px; max-width: 68ch; }
+h3 { font-size: 18.5px; line-height: 1.38; }
+.sub-heading {
+  font-size: 20px;
+  color: var(--ink);
+  margin: 38px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+p { margin: 0 0 14px; max-width: 72ch; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 max(5vw, 20px); }
-.band { padding: clamp(56px, 7vw, 88px) 0; }
+.band { padding: clamp(56px, 7vw, 84px) 0; }
 .band + .band { border-top: 1px solid var(--rule); }
-.lede { color: var(--mute); font-size: 16.5px; max-width: 62ch; margin-bottom: 32px; }
+.lede { color: var(--mute); font-size: 16.5px; max-width: 66ch; margin-bottom: 28px; }
 
 /* Navigation */
 nav {
@@ -269,28 +276,40 @@ nav .links a:hover, nav .links a.on {
 }
 .topics-box li:last-child { margin-bottom: 0; }
 
-/* Cards & Grids */
-.cards-grid {
+.highlights-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-top: 24px;
 }
-.card {
+.hi-card {
   background: var(--bg);
   border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 13.5px;
 }
-.card:hover {
-  border-color: color-mix(in srgb, var(--gold) 60%, var(--rule));
-  box-shadow: 0 12px 30px -18px rgba(0,0,0,0.2);
+.hi-card strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+/* Research List */
+.paper-item {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+  background: var(--bg);
+}
+.paper-item.featured {
+  background: var(--soft);
+  border-left: 4px solid var(--gold);
 }
 .tag {
-  align-self: flex-start;
+  display: inline-block;
   font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
@@ -302,33 +321,18 @@ nav .links a:hover, nav .links a.on {
   background: var(--gold-soft);
   color: var(--gold);
 }
-.card p { font-size: 15px; color: var(--mute); margin: 0; }
-.card-links {
-  margin-top: auto;
-  padding-top: 12px;
+.paper-meta {
+  font-size: 14.5px;
+  color: var(--mute);
+  margin: 6px 0 10px;
+}
+.paper-links {
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 14px;
   font-size: 14px;
   font-weight: 600;
-}
-
-/* Research List */
-.paper-item {
-  border: 1px solid var(--rule);
-  border-radius: 14px;
-  padding: 24px 28px;
-  margin-bottom: 18px;
-  background: var(--bg);
-}
-.paper-item.featured {
-  background: var(--soft);
-  border-left: 4px solid var(--gold);
-}
-.paper-meta {
-  font-size: 14px;
-  color: var(--mute);
-  margin: 6px 0 12px;
 }
 .kw-row {
   display: flex;
@@ -356,9 +360,9 @@ nav .links a:hover, nav .links a.on {
 }
 .teach-list li {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 20px;
-  padding: 20px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--rule);
 }
 .teach-term {
@@ -367,16 +371,60 @@ nav .links a:hover, nav .links a.on {
   color: var(--mute);
   font-variant-numeric: tabular-nums;
 }
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.course-pill {
+  font-size: 13.5px;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: var(--ink);
+}
 
-/* Resources Video Placeholder */
+/* Cards & Resources */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  border-color: color-mix(in srgb, var(--gold) 60%, var(--rule));
+  box-shadow: 0 12px 30px -18px rgba(0,0,0,0.2);
+}
+.card p { font-size: 15px; color: var(--mute); margin: 0; }
+.card-links {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
 .video-slot {
   border: 1.5px dashed var(--rule);
   border-radius: 12px;
-  padding: 28px 18px;
+  padding: 26px 18px;
   text-align: center;
   background: var(--soft);
   color: var(--mute);
   font-size: 14px;
+  margin-top: auto;
 }
 
 /* Contact Section */
@@ -502,7 +550,7 @@ footer .wrap {
     <div class="bio-col">
       <span class="badge">Ph.D. Candidate in Economics · FIU</span>
       <h1>Omar David Vanegas-Virgüéz</h1>
-      <p class="subtitle">Department of Economics, Florida International University</p>
+      <p class="subtitle">Department of Economics, Florida International University · Miami, FL</p>
 
       <p>
         I am a Ph.D. candidate in Economics at Florida International University. My research focuses on the intersection of education, labor, and transport economics, with a particular focus on policies that affect educational attainment, human capital accumulation, and social mobility.
@@ -524,6 +572,19 @@ footer .wrap {
       <p>
         In addition to my research, I am committed to teaching, mentoring students, and advancing evidence-based policymaking in education and economic development.
       </p>
+
+      <div class="highlights-strip">
+        <div class="hi-card">
+          <strong>Education</strong>
+          Ph.D. in Economics, FIU (in progress)<br>
+          M.A. &amp; B.Sc. in Economics, Universidad Externado de Colombia
+        </div>
+        <div class="hi-card">
+          <strong>Recent Honors (2026)</strong>
+          Graduate Student Award — Southern Economic Association<br>
+          Best GPA Certificate — Ph.D. in Economics, FIU
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -533,53 +594,96 @@ footer .wrap {
   <div class="wrap">
     <h2>Research</h2>
     <p class="lede">
-      Working papers and ongoing projects in education, labor, and transport economics. Full citation metrics are available on <a href="https://scholar.google.com/citations?user=JVbxgv8AAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar</a>.
+      Job market paper, peer-reviewed publications, and ongoing projects. Full citation metrics are available on <a href="https://scholar.google.com/citations?user=JVbxgv8AAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar</a>.
     </p>
 
-    <!-- EJEMPLO DE WORKING PAPER 1 (Edita títulos, resúmenes y enlaces cuando quieras) -->
+    <h3 class="sub-heading">Job Market Paper</h3>
     <article class="paper-item featured">
-      <span class="tag gold">Working Paper</span>
-      <h3 style="margin-top:10px;">Financial Aid Programs, Higher Education Persistence, and Graduation Outcomes</h3>
-      <p class="paper-meta">Omar David Vanegas-Virgüéz · Florida International University</p>
+      <span class="tag gold">Job Market Paper · Sole Author</span>
+      <h3 style="margin-top:10px;">The Effects of Alternative Financial Aid Assignment Methods in Higher Education</h3>
+      <p class="paper-meta">Supervisor: Prof. Tobias Pfutze · Florida International University</p>
       <p>
-        This project evaluates how targeted financial aid policies influence college enrollment, persistence across academic terms, and long-run degree completion using large-scale administrative education records and quasi-experimental variation.
+        Using Colombian administrative data and regression discontinuity designs, I estimate the causal effects of two financial aid programs: a merit-need-based forgivable loan and a need-based grant. The forgivable loan raises college enrollment by 14.7 percentage points and scholarship use for tuition payment by 20.2 percentage points, with no significant effect on CTE degrees; the need-based grant shows no significant effects on any outcome.
       </p>
       <ul class="kw-row">
         <li>Higher Education</li>
-        <li>Financial Aid</li>
-        <li>Causal Inference</li>
+        <li>Financial Aid Design</li>
+        <li>Regression Discontinuity</li>
         <li>Administrative Data</li>
       </ul>
     </article>
 
-    <!-- EJEMPLO DE WORKING PAPER 2 -->
+    <h3 class="sub-heading">Work in Progress</h3>
     <article class="paper-item">
       <span class="tag">Work in Progress</span>
-      <h3 style="margin-top:10px;">Grade Repetition and Educational Progression in Developing Countries</h3>
-      <p class="paper-meta">Omar David Vanegas-Virgüéz</p>
-      <p>
-        Investigating the short- and medium-term consequences of early grade retention on student trajectories, school dropout, and human capital accumulation.
-      </p>
+      <h3 style="margin-top:10px;">Credit Constraints and Higher Education Mismatch: Evidence from Colombia</h3>
+      <p class="paper-meta">Joint with David A. Ortiz Escobar and Anderson Tami-Patiño</p>
       <ul class="kw-row">
-        <li>Education Economics</li>
-        <li>Grade Repetition</li>
-        <li>Human Capital</li>
+        <li>Credit Constraints</li>
+        <li>Higher Education Mismatch</li>
+        <li>Colombia</li>
       </ul>
     </article>
 
-    <!-- EJEMPLO DE WORKING PAPER 3 -->
     <article class="paper-item">
       <span class="tag">Work in Progress</span>
-      <h3 style="margin-top:10px;">Transportation Infrastructure, Market Access, and Socioeconomic Mobility</h3>
-      <p class="paper-meta">Omar David Vanegas-Virgüéz</p>
-      <p>
-        Combining geospatial network analysis with administrative microdata to estimate how changes in commuting costs and public transit access shape educational attainment and local labor market outcomes.
-      </p>
+      <h3 style="margin-top:10px;">Repetition and School Performance</h3>
+      <p class="paper-meta">Joint with Tobias Pfutze and Anderson Tami-Patiño</p>
       <ul class="kw-row">
-        <li>Transport Economics</li>
-        <li>Geospatial Analysis</li>
-        <li>Social Mobility</li>
+        <li>Grade Repetition</li>
+        <li>School Performance</li>
+        <li>Education Policy</li>
       </ul>
+    </article>
+
+    <h3 class="sub-heading">Publications &amp; Under Review</h3>
+    <article class="paper-item">
+      <span class="tag">Under Review</span>
+      <h3 style="margin-top:10px;">U.S. Trade Policy and Partner Industrial Production</h3>
+      <p class="paper-meta">With G. Adebayo, A. Carter, A. Clarke, S. Muhsin, A. Orjuela-Ortiz, H. Yilmazkuday, and Y. Emoy</p>
+    </article>
+
+    <article class="paper-item">
+      <span class="tag">Journal Article · 2026</span>
+      <h3 style="margin-top:10px;">Does theft crime influence international students' choices among destinations? The case of credit mobility studies</h3>
+      <p class="paper-meta">With G. Camacho Murillo · <em>Turismo y Sociedad</em>, XXXVIII, pp. 185–206 (2026)</p>
+      <div class="paper-links">
+        <a href="https://bdigital.uexternado.edu.co/handle/001/15969" target="_blank" rel="noopener">Publisher Link →</a>
+      </div>
+    </article>
+
+    <article class="paper-item">
+      <span class="tag">Journal Article · 2025</span>
+      <h3 style="margin-top:10px;">Assessing the role of tax-benefit policies during the COVID-19 pandemic: Evidence from the Andean region</h3>
+      <p class="paper-meta">With H. X. Jara, D. Rodríguez, D. Collado, J. Torres, A. Mideros, L. Montesdeoca, A. Avellaneda, and R. Chang · <em>Review of Development Economics</em>, 29(1), 226–246 (2025)</p>
+      <div class="paper-links">
+        <a href="https://doi.org/10.1111/rode.13125" target="_blank" rel="noopener">DOI: 10.1111/rode.13125 →</a>
+      </div>
+    </article>
+
+    <article class="paper-item">
+      <span class="tag">Book Chapter · 2020</span>
+      <h3 style="margin-top:10px;">El valor agregado en las Instituciones de Educación Superior como factor para mejorar la calidad educativa</h3>
+      <p class="paper-meta">Sole author · In <em>Revolución en la Formación y la Capacitación para el Siglo XXI</em> (2020)</p>
+      <div class="paper-links">
+        <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=8724034" target="_blank" rel="noopener">Dialnet Link →</a>
+      </div>
+    </article>
+
+    <h3 class="sub-heading">Working Papers</h3>
+    <article class="paper-item">
+      <span class="tag">Working Paper · 2023</span>
+      <h3 style="margin-top:10px;">Concentración en los mercados laborales: evidencia para el caso colombiano</h3>
+      <p class="paper-meta">With G. Lozano Maturana and J. Speck Hernández · Universidad Externado de Colombia (2023)</p>
+      <div class="paper-links">
+        <a href="https://bdigital.uexternado.edu.co/handle/001/14052" target="_blank" rel="noopener">Working Paper →</a>
+      </div>
+    </article>
+
+    <article class="paper-item">
+      <span class="tag">Working Paper · 2021</span>
+      <h3 style="margin-top:10px;">Assessing the cushioning effect of tax-benefit policies in the Andean region during the COVID-19 pandemic</h3>
+      <p class="paper-meta">With A. Avellaneda et al. · <em>CeMPA Working Paper Series</em>, No. CeMPA WP 8/21, University of Essex (2021)</p>
     </article>
   </div>
 </section>
@@ -588,25 +692,53 @@ footer .wrap {
 <section class="band" id="teaching">
   <div class="wrap">
     <h2>Teaching</h2>
-    <p class="lede">Courses taught, teaching assistantships, and student mentoring at Florida International University.</p>
+    <p class="lede">
+      Undergraduate and graduate economics instruction at Florida International University and Universidad Externado de Colombia. Certified in University Teaching and Learning (Tier 1) and Teaching with AI (FIU).
+    </p>
 
     <ul class="teach-list">
       <li>
-        <span class="teach-term">Instructor / TA</span>
+        <span class="teach-term">FIU · Instructor<br>2026</span>
         <div>
-          <h3>Department of Economics — Florida International University</h3>
-          <p style="margin:6px 0 0; color:var(--mute);">
-            Principles of Microeconomics · Principles of Macroeconomics · Econometrics &amp; Data Analysis
-          </p>
+          <h3>Instructor of Record — Florida International University</h3>
+          <p style="margin:4px 0 0; color:var(--mute);">Department of Economics · Miami, FL</p>
+          <div class="course-tags">
+            <span class="course-pill">Principles of Macroeconomics (ECO 2013) — Fall 2026</span>
+            <span class="course-pill">Principles of Microeconomics (ECO 2023) — Summer 2026</span>
+          </div>
         </div>
       </li>
+
       <li>
-        <span class="teach-term">Mentoring</span>
+        <span class="teach-term">FIU · TA<br>2024 – 2026</span>
         <div>
-          <h3>Undergraduate Research &amp; Quantitative Methods Advising</h3>
-          <p style="margin:6px 0 0; color:var(--mute);">
-            Guidance on empirical research design, statistical programming (R, Stata, Python), and graduate school preparation.
-          </p>
+          <h3>Graduate Teaching Assistant — Florida International University</h3>
+          <p style="margin:4px 0 0; color:var(--mute);">Undergraduate and Ph.D. level courses</p>
+          <div class="course-tags">
+            <span class="course-pill">Econometrics II (ECO 7425, Ph.D.)</span>
+            <span class="course-pill">Measurement &amp; Analysis of Economic Activity (ECO 3410)</span>
+            <span class="course-pill">Institutions and Development (ECO 4903)</span>
+            <span class="course-pill">Intermediate Macroeconomic Theory (ECO 3203)</span>
+            <span class="course-pill">Introduction to Mathematical Economics (ECO 4401)</span>
+            <span class="course-pill">Economic Analysis of Social Problems (ECP 3000)</span>
+            <span class="course-pill">Environmental Economics</span>
+            <span class="course-pill">Principles of Micro &amp; Macroeconomics</span>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <span class="teach-term">UEC · Lecturer<br>2019 – 2023</span>
+        <div>
+          <h3>Instructor &amp; Academic Coordinator — Universidad Externado de Colombia</h3>
+          <p style="margin:4px 0 0; color:var(--mute);">Graduate (Master's) and Undergraduate Programs · Bogotá, Colombia</p>
+          <div class="course-tags">
+            <span class="course-pill">Limited Dependent Variable Econometric Methods (M.A. in Economics)</span>
+            <span class="course-pill">Quantitative Methods I (Master in Markets &amp; Competition)</span>
+            <span class="course-pill">Economic Applications in Education (Master in Economics &amp; Education Policy)</span>
+            <span class="course-pill">Microeconomics I &amp; III (B.Sc. in Economics)</span>
+            <span class="course-pill">Economic Analysis of Law (Law Program)</span>
+          </div>
         </div>
       </li>
     </ul>
@@ -618,22 +750,22 @@ footer .wrap {
   <div class="wrap">
     <h2>Resources for Students</h2>
     <p class="lede">
-      Video tutorials, lecture notes, and coding guides in R, Stata, and Geospatial Analysis for students and young researchers.
+      Video tutorials, lecture materials, and coding guides in R, Stata, Python, and ArcGIS for students and young researchers.
     </p>
 
     <div class="cards-grid">
       <div class="card">
         <span class="tag gold">Video Series · Coming Soon</span>
         <h3>Causal Inference &amp; Econometrics Walkthroughs</h3>
-        <p>Short video explanations covering Difference-in-Differences, Regression Discontinuity, and Instrumental Variables with applied examples.</p>
+        <p>Short video explanations covering Regression Discontinuity, Difference-in-Differences, and Limited Dependent Variable models with applied examples.</p>
         <div class="video-slot">
           Space reserved for YouTube / lecture embeds
         </div>
       </div>
 
       <div class="card">
-        <span class="tag">Coding &amp; Data</span>
-        <h3>Applied Data Analysis in R &amp; Stata</h3>
+        <span class="tag">Coding &amp; Data Science</span>
+        <h3>Applied Data Analysis in R, Python &amp; Stata</h3>
         <p>Replication scripts, data-cleaning workflows for large administrative datasets, and visualization templates.</p>
         <div class="card-links">
           <a href="https://github.com/OmarVanegas" target="_blank" rel="noopener">Browse GitHub Repositories →</a>
@@ -642,8 +774,8 @@ footer .wrap {
 
       <div class="card">
         <span class="tag">GIS &amp; Spatial</span>
-        <h3>Geospatial Analysis for Economists</h3>
-        <p>Introductory guides on working with shapefiles, travel-time matrices, and spatial merges for policy evaluation.</p>
+        <h3>Geospatial Analysis with ArcGIS &amp; R</h3>
+        <p>Introductory guides on working with shapefiles, market-access measures, and spatial merges for public policy evaluation.</p>
         <div class="video-slot">
           Space reserved for tutorials &amp; slides
         </div>
@@ -672,7 +804,7 @@ footer .wrap {
 <footer>
   <div class="wrap">
     <span>© <span id="year"></span> Omar David Vanegas-Virgüéz</span>
-    <span>Hosted on GitHub Pages</span>
+    <span>Department of Economics · Florida International University</span>
   </div>
 </footer>
 
